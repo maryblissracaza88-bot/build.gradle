@@ -1,1 +1,13 @@
-# build.gradle
+plugins { id 'fabric-loom' version '1.5-SNAPSHOT' }
+version = project.mod_version
+group = 'com.eyemeasure'
+base { archivesName = 'eyemeasure' }
+dependencies {
+  minecraft "com.mojang:minecraft:${project.minecraft_version}"
+  mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+  modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+  modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+processResources { inputs.property "version", project.version; filesMatching("fabric.mod.json") { expand "version": project.version } }
+tasks.withType(JavaCompile).configureEach { it.options.release = 8 }
+java { sourceCompatibility = JavaVersion.VERSION_8; targetCompatibility = JavaVersion.VERSION_8 }
